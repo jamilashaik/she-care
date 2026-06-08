@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>She Care | AI Wellness Companion</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="bg-animate">
+        <div class="circle"></div>
+        <div class="circle two"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">
+            <i class="fas fa-heart"></i> She Care
+        </div>
+
+        <div class="nav-links" id="navButtons">
+            <button class="btn-outline" onclick="showPage('loginPage')">
+                Login
+            </button>
+
+            <button class="btn-fill" onclick="showPage('registerPage')">
+                Join Now
+            </button>
+        </div>
+
+        <div id="userNav" class="hidden">
+            <span id="userName"></span>
+
+            <button class="btn-outline" onclick="logout()">
+                Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- LANDING PAGE -->
+    <section class="page active" id="homePage">
+
+        <div class="hero">
+
+            <div class="hero-content">
+                <h1>
+                    Your Health,
+                    <br>
+                    <span>Powered by AI</span>
+                </h1>
+
+                <p>
+                    Personalized wellness tracking, AI health support,
+                    cycle reminders, and women healthcare guidance.
+                </p>
+
+                <button class="btn-fill" onclick="showPage('registerPage')">
+                    Get Started
+                </button>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/female-doctor-illustration-download-in-svg-png-gif-file-formats--medical-healthcare-practitioner-pack-illustrations-4715124.png">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- REGISTER -->
+    <section class="page" id="registerPage">
+
+        <div class="auth-wrapper">
+
+            <div class="auth-card">
+
+                <div class="auth-side image-side reg-img"></div>
+
+                <div class="auth-side form-side">
+
+                    <h2>Create Account</h2>
+
+                    <form id="registerForm">
+
+                        <div class="input-box">
+                            <i class="fas fa-user"></i>
+
+                            <input type="text"
+                            id="regName"
+                            placeholder="Full Name"
+                            required>
+                        </div>
+
+                        <div class="input-box">
+                            <i class="fas fa-envelope"></i>
+
+                            <input type="email"
+                            id="regEmail"
+                            placeholder="Email"
+                            required>
+                        </div>
+
+                        <div class="input-box">
+                            <i class="fas fa-lock"></i>
+
+                            <input type="password"
+                            id="regPass"
+                            placeholder="Password"
+                            required>
+                        </div>
+
+                        <button class="btn-fill full" type="submit">
+                            Register
+                        </button>
+
+                    </form>
+
+                    <br>
+
+                    <p>
+                        Already have account?
+                        <span class="link"
+                        onclick="showPage('loginPage')">
+                            Login
+                        </span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LOGIN -->
+    <section class="page" id="loginPage">
+
+        <div class="auth-wrapper">
+
+            <div class="auth-card">
+
+                <div class="auth-side form-side">
+
+                    <h2>Welcome Back</h2>
+
+                    <form id="loginForm">
+
+                        <div class="input-box">
+                            <i class="fas fa-envelope"></i>
+
+                            <input type="email"
+                            id="loginEmail"
+                            placeholder="Email"
+                            required>
+                        </div>
+
+                        <div class="input-box">
+                            <i class="fas fa-lock"></i>
+
+                            <input type="password"
+                            id="loginPass"
+                            placeholder="Password"
+                            required>
+                        </div>
+
+                        <button class="btn-fill full" type="submit">
+                            Login
+                        </button>
+
+                    </form>
+
+                    <br>
+
+                    <p>
+                        Don't have account?
+                        <span class="link"
+                        onclick="showPage('registerPage')">
+                            Register
+                        </span>
+                    </p>
+
+                </div>
+
+                <div class="auth-side image-side login-img"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="page" id="dashboardPage">
+
+        <div class="dashboard-container">
+
+            <!-- SIDEBAR -->
+            <div class="sidebar glass">
+
+                <button onclick="showSection('homeSection')">
+                    <i class="fas fa-home"></i> Home
+                </button>
+
+                <button onclick="showSection('healthSection')">
+                    <i class="fas fa-heartbeat"></i> Health Details
+                </button>
+
+                <button onclick="showSection('calendarSection')">
+                    <i class="fas fa-calendar"></i> Calendar
+                </button>
+
+                <button onclick="showSection('reminderSection')">
+                    <i class="fas fa-bell"></i> Reminders
+                </button>
+
+                <button onclick="showSection('chatSection')">
+                    <i class="fas fa-robot"></i> She AI
+                </button>
+
+            </div>
+
+            <!-- MAIN -->
+            <div class="main-panel">
+
+                <!-- HOME -->
+                <div class="dash-section active" id="homeSection">
+
+                    <div class="welcome-banner glass">
+                        <h2>
+                            Welcome,
+                            <span id="welcomeUser">User</span>
+                        </h2>
+
+                        <p>
+                            Your wellness journey starts here 💜
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- HEALTH -->
+                <div class="dash-section" id="healthSection">
+
+                    <h2>Health Details</h2>
+
+                    <br>
+
+                    <div class="health-grid">
+
+                        <div class="health-card glass">
+                            <h3>PCOD</h3>
+
+                            <button class="btn-fill"
+                            onclick="openHealth('PCOD')">
+                                Details
+                            </button>
+                        </div>
+
+                        <div class="health-card glass">
+                            <h3>PCOS</h3>
+
+                            <button class="btn-fill"
+                            onclick="openHealth('PCOS')">
+                                Details
+                            </button>
+                        </div>
+
+                        <div class="health-card glass">
+                            <h3>Heavy Bleeding</h3>
+
+                            <button class="btn-fill"
+                            onclick="openHealth('Heavy Bleeding')">
+                                Details
+                            </button>
+                        </div>
+
+                        <div class="health-card glass">
+                            <h3>White Discharge</h3>
+
+                            <button class="btn-fill"
+                            onclick="openHealth('White Discharge')">
+                                Details
+                            </button>
+                        </div>
+
+                        <div class="health-card glass">
+                            <h3>Brown Discharge</h3>
+
+                            <button class="btn-fill"
+                            onclick="openHealth('Brown Discharge')">
+                                Details
+                            </button>
+                        </div>
+
+                        <div class="health-card glass">
+                            <h3>Thyroid</h3>
+
+                            <button class="btn-fill"
+                            onclick="openHealth('Thyroid')">
+                                Details
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CALENDAR -->
+                <div class="dash-section" id="calendarSection">
+
+                    <div class="mobile-calendar glass">
+
+                        <div class="cal-header">
+
+                            <button class="btn-outline"
+                            onclick="prevMonth()">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+
+                            <h2 id="monthYear"></h2>
+
+                            <button class="btn-outline"
+                            onclick="nextMonth()">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+
+                        </div>
+
+                        <div class="days-header">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+
+                        <div class="cal-grid"
+                        id="calendarGrid"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- REMINDER -->
+                <div class="dash-section"
+                id="reminderSection">
+
+                    <div class="glass"
+                    style="padding:30px;max-width:500px;margin:auto;">
+
+                        <h2>Daily Reminder</h2>
+
+                        <br>
+
+                        <input type="text"
+                        id="reminderText"
+                        placeholder="Drink Water / Food / Medicine"
+                        style="width:100%;padding:15px;border:none;border-radius:12px;">
+
+                        <br><br>
+
+                        <input type="time"
+                        id="reminderTime"
+                        style="width:100%;padding:15px;border:none;border-radius:12px;">
+
+                        <br><br>
+
+                        <button class="btn-fill"
+                        onclick="addReminder()">
+                            Add Reminder
+                        </button>
+
+                        <br><br>
+
+                        <div id="reminderList"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- CHAT -->
+                <div class="dash-section" id="chatSection">
+
+                    <div class="chatgpt-container glass">
+
+                        <div class="chat-history" id="chatHistory">
+
+                            <div class="chat-msg ai">
+                                Hello! Ask me anything about women's health.
+                            </div>
+
+                        </div>
+
+                        <div class="chat-input-area">
+
+                            <div class="chat-input-wrapper">
+
+                                <input type="text"
+                                id="chatInput"
+                                placeholder="Ask your question...">
+
+                                <button onclick="sendMessage()">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MODAL -->
+<div class="modal" id="healthModal">
+
+    <div class="modal-content glass">
+
+        <div id="modalBody"></div>
+
+        <br>
+
+        <button class="btn-fill full"
+        onclick="closeModal()">
+            Close
+        </button>
+
+        <br><br>
+
+        <a id="exerciseLink"
+        target="_blank">
+
+            <button class="btn-outline full">
+                <i class="fab fa-youtube"></i>
+                Exercise Video
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
